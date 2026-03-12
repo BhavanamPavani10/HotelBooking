@@ -1,0 +1,54 @@
+.testimonial-container {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.testimonial-container h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 0 10px;
+}
+
+.testimonial-item {
+  
+  background-color: #f1e4c0;
+  border: 5px double goldenrod;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-item img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.testimonial-item h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.testimonial-item p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.testimonial-item a {
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.testimonial-item a:hover {
+  text-decoration: underline;
+}

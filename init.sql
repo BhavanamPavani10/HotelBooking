@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS royalix_hotel;
+CREATE DATABASE IF NOT EXISTS hotel_payment;

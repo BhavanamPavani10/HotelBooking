@@ -1,0 +1,36 @@
+.footer {
+    background-color: #f8fbfc;
+    color: #32435f;
+    text-align: center;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .footer-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 20px;
+    color: #32435f;
+    margin-bottom: 15px;
+    cursor: pointer;
+  }
+  
+  .footer-icons svg:hover {
+    color: #000000;
+  }
+  
+  .footer-bottom {
+    font-size: 14px;
+    color: #32435f;
+  }
+  

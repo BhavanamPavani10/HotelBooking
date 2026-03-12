@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: hotel_db
+    environment:
+      MYSQL_ROOT_PASSWORD: ROOT
+      MYSQL_DATABASE: hotel_booking
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - hotel_network
+
+  hotel-backend:
+    build: ./HotelBookingBackend/hotel-backend/hotel-backend
+    container_name: hotel_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/royalix_hotel
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ROOT
+    ports:
+      - "8081:8080"
+    depends_on:
+      - db
+    networks:
+      - hotel_network
+
+  payment:
+    build: ./HotelBookingBackend/payment/payment
+    container_name: payment_service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/hotel_payment
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ROOT
+    ports:
+      - "8082:8080"
+    depends_on:
+      - db
+    networks:
+      - hotel_network
+
+  backend:
+    build: ./HotelBookingBackend/backend/backend
+    container_name: main_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/hotel_booking
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ROOT
+    ports:
+      - "8083:8080"
+    depends_on:
+      - db
+    networks:
+      - hotel_network
+
+  frontend:
+    build: ./HotelBooking
+    container_name: hotel_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - hotel-backend
+      - payment
+      - backend
+    networks:
+      - hotel_network
+
+volumes:
+  db_data:
+
+networks:
+  hotel_network:
+    driver: bridge
